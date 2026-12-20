@@ -1,15 +1,14 @@
-name: Release Please
+name: Release
 
 on:
-  push:
-    branches:
-      - main
-
-concurrency: release-please
+  # The release PR and the releases come from kidager-bot (GitHub App)
+  release:
+    types: [published]
 
 permissions:
+  # Uploads the JARs to the release
   contents: write
-  pull-requests: write
+  # Cosign keyless signing
   id-token: write
 
 env:
@@ -17,22 +16,10 @@ env:
   MAVEN_ARGS: -s .github/maven-settings.xml
 
 jobs:
-  release-please:
-    runs-on: ubuntu-latest
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - uses: googleapis/release-please-action@16a9c90856f42705d54a6fda1823352bdc62cf38 # v4.4.0
-        id: release
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-  # The following jobs are executed only if a release is created
   build-and-publish:
     runs-on: ubuntu-latest
-    needs: release-please
-    if: ${{ needs.release-please.outputs.release_created }}
+    env:
+      TAG: ${{ github.event.release.tag_name }}
     strategy:
       fail-fast: false
       matrix:
@@ -63,7 +50,7 @@ jobs:
         run: |
           mvn -B clean package \
             -Dkeycloak.version=${{ matrix.keycloak_version }} \
-            -DbuildVersion=${{ needs.release-please.outputs.tag_name }}
+            -DbuildVersion="$TAG"
 
       - id: jar-filepath-step
         run: echo "jar-filepath=$(find target -type f -name "*.jar" ! -name "original-*")" >> "$GITHUB_OUTPUT"
@@ -85,7 +72,7 @@ jobs:
 
       - name: Upload files to release
         run: |
-          gh release upload ${{ needs.release-please.outputs.tag_name }} \
+          gh release upload "$TAG" \
             ${{ steps.jar-filepath-step.outputs.jar-filepath }} \
             ${{ steps.jar-filepath-step.outputs.jar-filepath }}.sigstore.json
         env:
