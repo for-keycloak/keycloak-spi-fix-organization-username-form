@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.3.1](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/compare/v1.3.0...v1.3.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **keycloak:** build the latest patches 26.5.7, 26.7.5 and 26.8.3 ([c78bf1b](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/commit/c78bf1b6285f67963f2591b68f4dd1267f8b2a9c))
+
+
+### Dependencies
+
+* bump the minor-versions group across 1 directory with 2 updates ([fe1273a](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/commit/fe1273ab8a3b854733652510c8358e1e2eec03c5))
+
+
+### Continuous Integration
+
+* **maven:** cache dependencies per Keycloak version and use Google's Maven Central mirror ([6ee7477](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/commit/6ee7477a1e0567daf1a0f658103b331aa017c83e))
+
 ## [1.3.0](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/compare/v1.2.0...v1.3.0) (2026-10-07)
 
 
