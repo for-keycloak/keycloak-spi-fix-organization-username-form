@@ -18,7 +18,7 @@ build: build-docker
 
 # Build for a specific Keycloak version
 build-version VERSION: build-docker
-    docker run --rm --volume="${PWD}:/opt/maven" keycloak-spi-plugin mvn -B clean package -P keycloak-{{VERSION}}
+    docker run --rm --volume="${PWD}:/opt/maven" keycloak-spi-plugin mvn -B clean package -Dkeycloak.version={{VERSION}}
 
 # Start Keycloak with the authenticator
 up:
@@ -44,9 +44,10 @@ setup:
 # List all available Keycloak versions
 versions:
     @echo "Supported Keycloak versions:"
-    @echo "- 26.7.3 (default)"
+    @echo "- 26.8.3"
+    @echo "- 26.7.5 (default)"
     @echo "- 26.6.4"
-    @echo "- 26.5.4"
+    @echo "- 26.5.7"
     @echo "- 26.4.7"
     @echo "- 26.3.5"
     @echo "- 26.2.5"
