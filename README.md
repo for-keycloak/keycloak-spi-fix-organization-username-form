@@ -92,6 +92,15 @@ The authenticator is built and tested with multiple Keycloak versions:
 
 Each release includes pre-built JARs for all supported versions. Download the JAR matching your Keycloak version from the [releases page](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/releases).
 
+To update the Keycloak versions (for example to finish a Dependabot bump):
+
+- `just bump-keycloak-all`: move every supported minor to its latest patch, or only one with `just bump-keycloak-minor <minor>`
+- `just bump-keycloak <old> <new>`: replace one exact version
+- `just add-keycloak <new>`: add a new minor or major next to the existing ones and make it the default
+- `just remove-keycloak <version>`: drop a version
+
+CI fails while version references disagree with the `ci.yaml` test matrix.
+
 
 ### Running E2E Tests
 
