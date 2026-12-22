@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.2](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/compare/v1.3.1...v1.3.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **keycloak:** build the latest patch 26.8.4 and make it the default ([76ef39b](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/commit/76ef39b992e029a943c5f65d8c90881065565c0a))
+
+
+### Continuous Integration
+
+* **keycloak:** check version references are in sync, add recipes to bump, add and remove versions ([1bd0aca](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/commit/1bd0aca97ee54d025dea7982eb02442c140e36a6))
+
 ## [1.3.1](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/compare/v1.3.0...v1.3.1) (2026-12-20)
 
 
