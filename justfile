@@ -44,8 +44,8 @@ setup:
 # List all available Keycloak versions
 versions:
     @echo "Supported Keycloak versions:"
-    @echo "- 26.8.3"
-    @echo "- 26.7.5 (default)"
+    @echo "- 26.8.4 (default)"
+    @echo "- 26.7.5"
     @echo "- 26.6.4"
     @echo "- 26.5.7"
     @echo "- 26.4.7"
