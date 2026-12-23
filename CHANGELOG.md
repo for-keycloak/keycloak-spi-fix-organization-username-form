@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.3](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/compare/v1.3.2...v1.3.3) (2026-12-23)
+
+
+### Dependencies
+
+* bump actions/checkout from 6.0.2 to 7.0.1 ([dca5f63](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/commit/dca5f634ebf4b3b9e08496589523a4f07efab6cc))
+* bump actions/setup-java from 5.2.0 to 6.3.0 ([e21abe1](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/commit/e21abe113346e2ae6148ec753d79defd485046c3))
+* bump postgres from 18.3-alpine to 19.0-alpine ([5e12886](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/commit/5e1288626daeee6cf7db06e8ed7503e0c2156a38))
+* bump the minor-versions group across 1 directory with 8 updates ([a23d116](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/commit/a23d116d088214ca9c1fb375c2e30c458f5c1612))
+
 ## [1.3.2](https://github.com/for-keycloak/keycloak-spi-fix-organization-username-form/compare/v1.3.1...v1.3.2) (2026-12-22)
 
 
